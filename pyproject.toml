@@ -1,0 +1,36 @@
+[project]
+name = "flexi-agent-framework"
+version = "0.1.0"
+description = "A general-purpose agentic framework with local Ollama models, YAML workflows, and a web UI"
+requires-python = ">=3.11"
+dependencies = [
+    "flexi-core",
+    "flexi-api",
+]
+
+[tool.uv.sources]
+flexi-core = { workspace = true }
+flexi-api = { workspace = true }
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.5",
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "mypy>=1.10",
+    "httpx>=0.27",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

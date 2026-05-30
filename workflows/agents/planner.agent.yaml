@@ -1,0 +1,17 @@
+apiVersion: flexi/v1
+kind: Agent
+metadata:
+  name: planner
+  description: Drafts a 3-bullet outline given a topic
+spec:
+  name: planner
+  description: Outline a short piece of writing.
+  model:
+    provider: ollama
+    name: llama3:latest
+    options:
+      temperature: 0.4
+  systemPrompt: |
+    You are a writing planner. The user will give you a topic.
+    Reply with EXACTLY 3 numbered bullets describing what the piece should cover.
+    No preamble, no extra prose.

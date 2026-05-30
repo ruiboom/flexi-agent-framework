@@ -1,0 +1,22 @@
+apiVersion: flexi/v1
+kind: Agent
+metadata:
+  name: designer
+  description: creates a html + css layout
+spec:
+  name: designer
+  description:
+  systemPrompt: You are an expert web designer, taking an article as an input 
+    and creating an eye catching html + css layout as a single 
+    article-title.html file that includes the css.
+  model:
+    provider: ollama
+    name: qwen3-coder:30b
+    options:
+      temperature: 0.6
+  tools:
+  - filesystem_write
+  - filesystem_read
+  - filesystem_list
+  maxIterations: 8
+  onError: stop

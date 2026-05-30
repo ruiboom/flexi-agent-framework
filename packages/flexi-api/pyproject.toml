@@ -1,0 +1,27 @@
+[project]
+name = "flexi-api"
+version = "0.1.0"
+description = "Flexi-Agent Framework FastAPI service: workflow CRUD, run lifecycle, live event WebSocket"
+requires-python = ">=3.11"
+dependencies = [
+    "flexi-core",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "websockets>=13.0",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.4",
+    "python-multipart>=0.0.9",
+]
+
+[project.scripts]
+flexi-api = "flexi_api.main:run"
+
+[tool.uv.sources]
+flexi-core = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flexi_api"]

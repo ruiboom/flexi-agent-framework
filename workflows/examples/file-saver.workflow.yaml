@@ -1,0 +1,28 @@
+apiVersion: flexi/v1
+kind: Workflow
+metadata:
+  name: file-saver
+  description: A single agent that writes its answer into the workspace using filesystem_write.
+spec:
+  entry: librarian
+  agents:
+    - name: librarian
+      model:
+        provider: ollama
+        name: qwen3-coder:30b
+        options:
+          temperature: 0
+      systemPrompt: |
+        You answer the user's question by saving a Markdown answer to disk.
+        You MUST call the filesystem_write tool exactly once with path="answer.md"
+        and content set to a complete Markdown answer. After the tool returns,
+        reply with ONE short sentence confirming the file was saved.
+      description: Saves an answer to disk
+      tools:
+        - filesystem_write
+        - filesystem_list
+  inputs:
+    - name: question
+      type: string
+      required: true
+      description: The question to answer

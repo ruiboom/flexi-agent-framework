@@ -1,0 +1,10 @@
+apiVersion: flexi/v1
+kind: AgentSet
+metadata:
+  name: writer-team
+  description: Three-agent set for outline + draft and design pipelines
+spec:
+  agents:
+    - $ref: ../agents/planner.agent.yaml
+    - $ref: ../agents/writer.agent.yaml
+    - $ref: ../agents/designer.agent.yaml

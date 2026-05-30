@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background-color: theme('colors.bg');
+  color: theme('colors.text');
+}
+
+body {
+  font-family: theme('fontFamily.sans');
+  font-feature-settings: "ss01", "cv01";
+}
+
+::selection {
+  background: theme('colors.accent');
+  color: white;
+}
+
+.scroll-y-thin::-webkit-scrollbar { width: 8px; }
+.scroll-y-thin::-webkit-scrollbar-thumb { background: theme('colors.border'); border-radius: 4px; }
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-surface;
+  }
+  .btn-primary {
+    @apply bg-accent text-white border-accent hover:bg-[color-mix(in_oklab,theme(colors.accent),black_15%)];
+  }
+  .card {
+    @apply rounded-lg border border-border bg-surface;
+  }
+  .input {
+    @apply w-full rounded-md border border-border bg-bg px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-accent;
+  }
+  .label {
+    @apply text-xs uppercase tracking-wide text-muted;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full border border-border px-2 py-0.5 text-xs;
+  }
+  .badge-running { @apply text-accent2 border-accent2/40; }
+  .badge-completed { @apply text-ok border-ok/40; }
+  .badge-error { @apply text-err border-err/40; }
+  .badge-cancelled { @apply text-muted border-muted/40; }
+  .badge-pending { @apply text-warn border-warn/40; }
+  .badge-warming { @apply text-warn border-warn/40 animate-pulse; }
+}

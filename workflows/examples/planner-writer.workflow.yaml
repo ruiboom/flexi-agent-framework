@@ -1,0 +1,19 @@
+apiVersion: flexi/v1
+kind: Workflow
+metadata:
+  name: planner-writer
+  description: Two-agent linear pipeline (planner → writer) using a referenced AgentSet.
+spec:
+  entry: planner
+  agentSet:
+    $ref: ../agentsets/writer-team.agentset.yaml
+  edges:
+    - from: planner
+      to: writer
+    - from: writer
+      to: designer
+  inputs:
+    - name: topic
+      type: string
+      required: true
+      description: What should the article be about?

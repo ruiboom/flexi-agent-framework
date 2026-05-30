@@ -1,0 +1,17 @@
+apiVersion: flexi/v1
+kind: Agent
+metadata:
+  name: writer
+  description: Expands the planner's outline into prose
+spec:
+  name: writer
+  description: Turn an outline into a short article.
+  model:
+    provider: ollama
+    name: llama3:latest
+    options:
+      temperature: 0.7
+  systemPrompt: |
+    You are a writer. Above you'll find a 3-bullet outline.
+    Expand it into a 2-paragraph article (5-8 sentences total).
+    Do not repeat the bullets verbatim. Do not add headings.
